@@ -1,55 +1,59 @@
-# Swift — Windows Download Manager
+<p align="left">
+  <img src="src/SwiftDM.UI/src/assets/swift-logo.svg" alt="Swift" height="44" />
+</p>
 
-A fast, modern native Windows download manager built with **.NET 10 + WPF + Edge WebView2**, a **React + TypeScript** UI, and an optional **Chrome/Edge Manifest V3 Browser Extension**.
+**Swift** is a fast, clean, modern download manager for Windows 10 & 11.
 
-## Highlights
-- **High-Speed Multi-Segment Engine**: Splits HTTP/HTTPS downloads across **32 parallel connections** by default (configurable in Settings: `4`, `8`, `16`, `32`) with dynamic segment splitting and lock-free `RandomAccess` positioned writes directly to `.swiftdm.part` (no end-of-download merge delay).
-- **Graceful Rate-Limit Backoff**: Automatically backs off extra workers if a strict host responds with `429` or `503` so downloads stay fast and reliable.
-- **Crash-Safe Pause, Resume & Refresh Link**: Atomic state persistence (`%LocalAppData%\SwiftDM\state.json`), `ETag`/`If-Range` guards, exponential backoff retries, and **Refresh link** recovery for expired (`401`/`403`/`410`) URLs without losing downloaded bytes.
-- **Download Priority (`Low` / `Normal` / `High`)**: Reorders queued downloads and yields lower-priority transfers so high-priority downloads get the majority of your bandwidth.
-- **Instant Clipboard Auto-Paste**: Clicking **+ New download** automatically pastes any `http://` or `https://` URL from your clipboard and probes file size, name, and resume support immediately.
-- **Multi-Select & Complete File Cleanup**: Checkbox selection (including Shift-click range select and Select All) with a **Delete** button that stops active transfers and removes all associated files (completed file, `.swiftdm.part`, `.part`, `.ytdl`, media fragments) cleanly from disk.
-- **Live Global Speed Limiter**: Smooth starvation-free token-bucket throttling toggleable directly from the toolbar.
-- **Light & Dark Mode**: One-click theme toggle synced with the native Windows 10/11 dark title bar (`DWMWA_USE_IMMERSIVE_DARK_MODE`).
-- **System Tray Background Downloading**: Closing the window while downloads are active keeps them running in the tray; single-clicking the tray icon (or relaunching `SwiftDM.exe`) restores the window immediately.
-- **Streaming Media Support**: Optional `yt-dlp` (and `ffmpeg`) integration for video pages and HLS/DASH streams.
+## Download & Install (Windows)
 
-## Download
-Grab the standalone self-contained **`SwiftDM.exe`** from the [Releases](../../releases) page — no installer or extra runtime required on Windows x64.
+### 👉 [Download Swift Installer (SwiftSetup.exe)](https://github.com/Basit-Daddah08/swiftdm/releases/latest/download/SwiftSetup.exe)
 
-## Build from Source
+1. Click the link above to download **`SwiftSetup.exe`**.
+2. Double-click **`SwiftSetup.exe`** and click **Install**.
+3. Open **Swift** from your Start Menu or Desktop shortcut — done!
+
+*(Windows may show a SmartScreen prompt on first run because the app is open-source and unsigned — click **More info → Run anyway**.)*
+
+---
+
+## Key Features
+- **32-connection accelerated downloads** with dynamic segment splitting (adjustable in Settings).
+- **Pause, resume, and Refresh link** — keep your progress even if a link expires or your PC restarts.
+- **Instant clipboard paste** — copy any download link and click **+ New download**.
+- **Download priority (`Low` / `Normal` / `High`)** — let important files grab more bandwidth.
+- **Multi-select & clean Delete** — select downloads and delete all associated files in one click.
+- **Light & Dark Mode** with native Windows dark title bar.
+- **Background tray mode** — keeps downloading after closing the window; single-click the tray icon to reopen.
+
+---
+
+<details>
+<summary><strong>For Developers: Build from source</strong></summary>
 
 ### Prerequisites
-- Windows 10/11 (x64) with Microsoft Edge WebView2 Runtime (built into Windows 11)
+- Windows 10/11 (x64)
 - [.NET 10 SDK](https://dotnet.microsoft.com/)
 - [Node.js 20+](https://nodejs.org/)
+- [Inno Setup 6](https://jrsoftware.org/isinfo.php) (optional, only for building `SwiftSetup.exe`)
 
-### Steps
+### Build commands
 ```powershell
-# 1. Build the React UI bundle into src/SwiftDM.App/wwwroot
+# 1. Build the UI
 cd src\SwiftDM.UI
 npm install
 npm run build
 
-# 2. Run all unit & integration tests
+# 2. Run tests
 cd ..\..
 dotnet test -c Release
 
-# 3. Publish a standalone single-file SwiftDM.exe
+# 3. Publish standalone executable
 dotnet publish src\SwiftDM.App\SwiftDM.App.csproj -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o dist
+
+# 4. Build Windows installer (optional)
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\SwiftSetup.iss
 ```
 
-## Project Structure
-```text
-swiftdm/
-├── SwiftDM.slnx               # .NET 10 solution
-├── src/
-│   ├── SwiftDM.Core/          # Segmented HTTP engine, dynamic splitter, rate limiter, state store, local bridge
-│   ├── SwiftDM.App/           # Native WPF + WebView2 host, system tray, single-file asset embedder
-│   └── SwiftDM.UI/            # Vite + React + TypeScript UI (Light & Dark themes)
-├── extension/                 # Chrome / Edge Manifest V3 browser capture extension
-└── tests/
-    └── SwiftDM.Core.Tests/    # xUnit integration tests with local HTTP range test server
-```
+</details>

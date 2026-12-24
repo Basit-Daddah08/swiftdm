@@ -9,6 +9,7 @@ obj/
 # Published standalone executables & staging folders (distributed via GitHub Releases)
 dist/
 dist_stage/
+dist-installer/
 
 # Node / Vite UI build outputs
 node_modules/

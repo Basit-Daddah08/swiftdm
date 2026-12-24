@@ -1,0 +1,100 @@
+name: Build & Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: src/SwiftDM.UI/package-lock.json
+
+      - name: Build UI bundle
+        working-directory: src/SwiftDM.UI
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run automated tests
+        run: dotnet test -c Release --verbosity minimal
+
+      - name: Publish standalone SwiftDM.exe
+        run: |
+          dotnet publish src/SwiftDM.App/SwiftDM.App.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o dist
+
+      - name: Ensure Inno Setup is installed
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "ISCC.exe not found after installation."
+          }
+
+      - name: Build SwiftSetup.exe installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\SwiftSetup.iss
+          Get-Item dist-installer\SwiftSetup.exe | Select-Object Name, @{N='SizeMB';E={[math]::Round($_.Length/1MB,2)}}
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "${{ inputs.tag }}" }
+          $notes = @"
+          ### Install Swift on Windows (x64)
+          1. Download **`SwiftSetup.exe`** below.
+          2. Double-click **`SwiftSetup.exe`** and follow the quick installer.
+          3. Launch **Swift** from your Start Menu or Desktop shortcut.
+
+          ### Included in this release
+          - 32-connection multi-segment downloads with dynamic segment splitting (configurable in Settings)
+          - Crash-safe pause/resume & Refresh link recovery for expired URLs
+          - Download priority (`Low` / `Normal` / `High`)
+          - Automatic link paste when clicking **+ New download**
+          - Multi-select checkboxes & complete file cleanup on Delete
+          - Light & Dark Mode with native Windows dark title bar
+          - System tray background downloads with single-click restore
+          "@
+
+          $existing = gh release view $tag --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist-installer\SwiftSetup.exe --clobber
+            gh release edit $tag --title "Swift $tag (Windows Installer)" --notes $notes
+          } else {
+            gh release create $tag dist-installer\SwiftSetup.exe --title "Swift $tag (Windows Installer)" --notes $notes --latest
+          }

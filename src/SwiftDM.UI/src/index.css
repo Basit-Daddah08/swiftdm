@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-sidebar: #edf0f4;
+  --bg-panel: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f6f8fa;
+  --bg-nav-hover: rgba(255, 255, 255, 0.65);
+  --bg-selected: #e6edfd;
+  --bg-track: #dce2ea;
+  --bg-amber: #fff0d6;
+  --bg-danger-soft: #fdecec;
+  --border-danger-soft: #f5c2c0;
+  --text: #16202c;
+  --text-muted: #4a5766;
+  --border: #dce2ea;
+  --border-strong: #c5ceda;
+  --border-strong-hover: #aebac9;
+  --border-row: #e8ecf1;
+  --accent: #1e50d8;
+  --accent-hover: #163c9f;
+  --accent-link: #1e50d8;
+  --btn-dark-bg: #16202c;
+  --btn-dark-hover: #253447;
+  --btn-dark-text: #ffffff;
+  --status-active: #1e50d8;
+  --status-paused: #8a5200;
+  --status-failed: #b3261e;
+  --status-queued: #4a5766;
+  --status-done: #0b6b4a;
+  --backdrop: rgba(22, 32, 44, 0.42);
+  --shadow-modal: 0 18px 50px rgba(22, 32, 44, 0.22);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11161d;
+  --bg-sidebar: #161c24;
+  --bg-panel: #151b23;
+  --bg-elevated: #1b222c;
+  --bg-input: #141a22;
+  --bg-hover: #1a222d;
+  --bg-nav-hover: rgba(255, 255, 255, 0.06);
+  --bg-selected: #1c2c4a;
+  --bg-track: #273140;
+  --bg-amber: #3a2b13;
+  --bg-danger-soft: #36191b;
+  --border-danger-soft: #5f272b;
+  --text: #e8eef6;
+  --text-muted: #96a3b5;
+  --border: #26303e;
+  --border-strong: #334154;
+  --border-strong-hover: #475972;
+  --border-row: #1d2530;
+  --accent: #3b6ef5;
+  --accent-hover: #2b5ce0;
+  --accent-link: #6ba0ff;
+  --btn-dark-bg: #e8eef6;
+  --btn-dark-hover: #d2dce8;
+  --btn-dark-text: #11161d;
+  --status-active: #5b8bff;
+  --status-paused: #f0a83c;
+  --status-failed: #f0645c;
+  --status-queued: #96a3b5;
+  --status-done: #36c28e;
+  --backdrop: rgba(4, 7, 12, 0.68);
+  --shadow-modal: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-link);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select {
+  background: var(--bg-input);
+}
+
+select option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong-hover);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 112px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  font-weight: 500;
+  transition: background-color 0.12s ease;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--btn-dark-hover);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #b3261e;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #911d17;
+}
+
+.btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-nav-hover);
+  color: var(--text);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-card {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-modal);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.row-item:hover {
+  background: var(--bg-hover);
+}
+
+.row-item.selected,
+.row-item.selected:hover {
+  background: var(--bg-selected);
+}
+
+.nav-btn:hover {
+  background: var(--bg-nav-hover);
+}
+
+.nav-btn.active,
+.nav-btn.active:hover {
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.row-checkbox {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-input);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.row-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.row-checkbox.checked,
+.row-checkbox.indeterminate {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}

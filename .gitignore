@@ -1,0 +1,25 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+.vs/
+
+# Published standalone executables & staging folders (distributed via GitHub Releases)
+dist/
+dist_stage/
+
+# Node / Vite UI build outputs
+node_modules/
+src/SwiftDM.App/wwwroot/
+*.tsbuildinfo
+npm-debug.log*
+.vite/
+
+# Local runtime state & OS files
+*.part
+*.tmp
+state.json
+Thumbs.db
+.DS_Store

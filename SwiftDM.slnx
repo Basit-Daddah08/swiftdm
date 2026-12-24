@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SwiftDM.App/SwiftDM.App.csproj" />
+    <Project Path="src/SwiftDM.Core/SwiftDM.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SwiftDM.Core.Tests/SwiftDM.Core.Tests.csproj" />
+  </Folder>
+</Solution>
